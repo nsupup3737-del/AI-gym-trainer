@@ -20,7 +20,11 @@ from services.coaching.voice_pipeline import VoicePipeline, play_audio
 
 
 
-
+try:
+    from dotenv import load_dotenv
+except ImportError:
+    def load_dotenv(*args, **kwargs):
+        return False
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
